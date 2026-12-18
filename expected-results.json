@@ -1,0 +1,493 @@
+{
+  "generatedAt": "2026-12-18",
+  "engine": "ParityPDF deterministic hybrid auditor (pdfjs-dist + @cantoo/pdf-lib)",
+  "totalFixtures": 15,
+  "fixtures": [
+    {
+      "id": "01-tagged-valid-ua",
+      "fileName": "01-tagged-valid-ua.pdf",
+      "category": "Baseline Pass",
+      "description": "Compliant synthetic tagged PDF with valid MarkInfo, StructTreeRoot, BCP 47 /Lang, synced XMP dc:title + DisplayDocTitle, Figure Alt, Table TH+Scope, tagged Link, /Tabs /S, and pdfuaid:part=1.",
+      "byteLength": 3873,
+      "classification": "tagged_pass",
+      "score": 100,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "pass"
+      }
+    },
+    {
+      "id": "02-untagged-searchable",
+      "fileName": "02-untagged-searchable.pdf",
+      "category": "Untagged Searchable",
+      "description": "Searchable text PDF missing StructTreeRoot, MarkInfo, /Lang, /Title, and using unembedded Standard 14 Helvetica.",
+      "byteLength": 836,
+      "classification": "untagged_searchable",
+      "score": 35,
+      "quickFixEligible": true,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "fail",
+        "scanned_ocr": "pass",
+        "document_language": "fail",
+        "document_title": "fail",
+        "heading_hierarchy": "na",
+        "figure_alt_text": "na",
+        "table_headers": "na",
+        "links_annotations": "na",
+        "page_tab_order": "na",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "fail",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "03-scanned-image-only",
+      "fileName": "03-scanned-image-only.pdf",
+      "category": "Scanned Image-Only",
+      "description": "Image-only PDF containing a full-page raster image with zero extractable text (requires OCR).",
+      "byteLength": 802,
+      "classification": "scanned_no_ocr",
+      "score": 9,
+      "quickFixEligible": true,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "fail",
+        "scanned_ocr": "fail",
+        "document_language": "fail",
+        "document_title": "fail",
+        "heading_hierarchy": "na",
+        "figure_alt_text": "fail",
+        "table_headers": "na",
+        "links_annotations": "na",
+        "page_tab_order": "na",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "na",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "04-invalid-lang-bcp47",
+      "fileName": "04-invalid-lang-bcp47.pdf",
+      "category": "Metadata /Lang",
+      "description": "Tagged PDF using invalid underscore syntax (/Lang \"en_US\") instead of valid BCP 47 (\"en-US\").",
+      "byteLength": 3873,
+      "classification": "tagged_partial",
+      "score": 91,
+      "quickFixEligible": true,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "fail",
+        "document_title": "pass",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "05-title-filename-no-xmp",
+      "fileName": "05-title-filename-no-xmp.pdf",
+      "category": "Metadata Title/XMP",
+      "description": "Tagged PDF with raw filename in /Info /Title (\"report_final.pdf\") and missing XMP dc:title.",
+      "byteLength": 3677,
+      "classification": "tagged_partial",
+      "score": 91,
+      "quickFixEligible": true,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "fail",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "06-missing-displaydoctitle",
+      "fileName": "06-missing-displaydoctitle.pdf",
+      "category": "ViewerPreferences",
+      "description": "Tagged PDF with synced /Info /Title and XMP dc:title, but DisplayDocTitle is false.",
+      "byteLength": 3782,
+      "classification": "tagged_partial",
+      "score": 91,
+      "quickFixEligible": true,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "fail",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "07-heading-skip-h1-to-h3",
+      "fileName": "07-heading-skip-h1-to-h3.pdf",
+      "category": "Heading Hierarchy",
+      "description": "Tagged PDF whose heading sequence jumps from H1 directly to H3 (skipping H2).",
+      "byteLength": 3873,
+      "classification": "tagged_partial",
+      "score": 89,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "fail",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "08-multiple-h1-warning",
+      "fileName": "08-multiple-h1-warning.pdf",
+      "category": "Heading Best Practice",
+      "description": "Tagged PDF with two consecutive H1 tags (valid in PDF/UA-1, advisory WCAG warning).",
+      "byteLength": 3873,
+      "classification": "tagged_pass",
+      "score": 95,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "warn",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "pass"
+      }
+    },
+    {
+      "id": "09-figure-missing-alt",
+      "fileName": "09-figure-missing-alt.pdf",
+      "category": "Figure Alt Text",
+      "description": "Tagged PDF containing a <Figure> structure element with whitespace-only /Alt text (\"   \").",
+      "byteLength": 3823,
+      "classification": "tagged_partial",
+      "score": 89,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "fail",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "10-table-missing-th-scope",
+      "fileName": "10-table-missing-th-scope.pdf",
+      "category": "Table Headers",
+      "description": "Tagged PDF containing a <Table> with <TR>/<TD> cells and zero <TH> header cells.",
+      "byteLength": 3795,
+      "classification": "tagged_partial",
+      "score": 91,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "fail",
+        "links_annotations": "pass",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "11-link-missing-structparent",
+      "fileName": "11-link-missing-structparent.pdf",
+      "category": "Links & Annotations",
+      "description": "Tagged PDF containing a visible Link annotation with no <Link> StructParent and no /Contents description.",
+      "byteLength": 3621,
+      "classification": "tagged_partial",
+      "score": 93,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "fail",
+        "page_tab_order": "pass",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "12-missing-page-tabs-s",
+      "fileName": "12-missing-page-tabs-s.pdf",
+      "category": "Page Tab Order",
+      "description": "Tagged PDF with an interactive annotation on page 1 where /Tabs is set to /R instead of /S.",
+      "byteLength": 3873,
+      "classification": "tagged_partial",
+      "score": 95,
+      "quickFixEligible": true,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": []
+      },
+      "checks": {
+        "tagged_pdf": "pass",
+        "scanned_ocr": "pass",
+        "document_language": "pass",
+        "document_title": "pass",
+        "heading_hierarchy": "pass",
+        "figure_alt_text": "pass",
+        "table_headers": "pass",
+        "links_annotations": "pass",
+        "page_tab_order": "fail",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "pass",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "13-digitally-signed-skip",
+      "fileName": "13-digitally-signed-skip.pdf",
+      "category": "Safety Skip (Signed)",
+      "description": "Digitally signed PDF with /SigFlags, /FT /Sig, and /Perms /DocMDP (must skip Quick-Fix to avoid invalidating signature).",
+      "byteLength": 1142,
+      "classification": "untagged_searchable",
+      "score": 41,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": true,
+        "isEncrypted": false,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": [
+          "digitally_signed"
+        ]
+      },
+      "checks": {
+        "tagged_pdf": "fail",
+        "scanned_ocr": "pass",
+        "document_language": "fail",
+        "document_title": "fail",
+        "heading_hierarchy": "na",
+        "figure_alt_text": "na",
+        "table_headers": "na",
+        "links_annotations": "pass",
+        "page_tab_order": "na",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "fail",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "14-owner-encrypted-no-a11y-skip",
+      "fileName": "14-owner-encrypted-no-a11y-skip.pdf",
+      "category": "Safety Skip (Encrypted)",
+      "description": "Owner-encrypted PDF with contentAccessibility=false (/P bit 10 disabled; must skip Quick-Fix).",
+      "byteLength": 1567,
+      "classification": "untagged_searchable",
+      "score": 27,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": true,
+        "isXfa": false,
+        "isPdfA": false,
+        "skipReasons": [
+          "encrypted"
+        ]
+      },
+      "checks": {
+        "tagged_pdf": "fail",
+        "scanned_ocr": "pass",
+        "document_language": "fail",
+        "document_title": "fail",
+        "heading_hierarchy": "na",
+        "figure_alt_text": "na",
+        "table_headers": "na",
+        "links_annotations": "na",
+        "page_tab_order": "na",
+        "accessibility_permissions": "fail",
+        "bookmarks_outlines": "na",
+        "font_embedding": "fail",
+        "pdfua_identifier": "warn"
+      }
+    },
+    {
+      "id": "15-dynamic-xfa-skip",
+      "fileName": "15-dynamic-xfa-skip.pdf",
+      "category": "Safety Skip (Dynamic XFA)",
+      "description": "PDF containing a dynamic /AcroForm /XFA XML stream (must skip automated incremental repair).",
+      "byteLength": 960,
+      "classification": "untagged_searchable",
+      "score": 35,
+      "quickFixEligible": false,
+      "safetyFlags": {
+        "isSigned": false,
+        "isEncrypted": false,
+        "isXfa": true,
+        "isPdfA": false,
+        "skipReasons": [
+          "xfa_form"
+        ]
+      },
+      "checks": {
+        "tagged_pdf": "fail",
+        "scanned_ocr": "pass",
+        "document_language": "fail",
+        "document_title": "fail",
+        "heading_hierarchy": "na",
+        "figure_alt_text": "na",
+        "table_headers": "na",
+        "links_annotations": "na",
+        "page_tab_order": "na",
+        "accessibility_permissions": "pass",
+        "bookmarks_outlines": "na",
+        "font_embedding": "fail",
+        "pdfua_identifier": "warn"
+      }
+    }
+  ]
+}
