@@ -1,5 +1,8 @@
 # PDF Accessibility Test Fixtures (`@paritypdf/pdf-accessibility-fixtures`)
 
+[![Verify PDF Accessibility Fixtures](https://github.com/paritypdf/pdf-accessibility-fixtures/actions/workflows/verify-fixtures.yml/badge.svg)](https://github.com/paritypdf/pdf-accessibility-fixtures/actions/workflows/verify-fixtures.yml)
+[![GitHub Marketplace — ParityPDF Check](https://img.shields.io/badge/GitHub%20Marketplace-paritypdf--check-2563eb?logo=github)](https://github.com/marketplace/actions/paritypdf-check)
+
 A clean, reproducible, MIT-licensed corpus of **15 synthetic PDFs** designed to test **PDF/UA-1 (ISO 14289-1)**, **WCAG 2.1 Level AA**, and **ADA Title II** automated accessibility checkers—including safe-skip edge cases (digitally signed, owner-encrypted, and dynamic XFA forms).
 
 Maintained by **[ParityPDF](https://paritypdf.com/)** — the 100% browser-side, zero-upload bulk PDF/UA auditor, remediation budget estimator, and safe metadata Quick-Fix utility.
