@@ -1,0 +1,29 @@
+name: Verify PDF Accessibility Fixtures
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install fixture generator dependencies
+        run: npm ci
+
+      - name: Regenerate all 15 synthetic fixtures
+        run: npm run generate
+
+      - name: Verify fixtures against expected-results.json
+        uses: paritypdf/paritypdf-check@v1
+        with:
+          paths: 'fixtures'
+          verify-expected: 'expected-results.json'
+          write-step-summary: 'true'

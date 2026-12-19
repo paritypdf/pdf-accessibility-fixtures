@@ -33,6 +33,16 @@ This deterministically regenerates all 15 synthetic PDFs inside `fixtures/` usin
 | `fixtures/14-owner-encrypted-no-a11y-skip.pdf` | Safety Skip (Encrypted) | Owner-encrypted PDF with accessibility bit (`/P` bit 10) disabled |
 | `fixtures/15-dynamic-xfa-skip.pdf` | Safety Skip (Dynamic XFA) | `/AcroForm /XFA` dynamic XML wrapper (must skip Quick-Fix) |
 
+## Verify Automatically with `paritypdf-check` (CI/CD)
+
+Run the read-only MIT CLI (`paritypdf-check`) locally or in GitHub Actions to assert exact parity across all 15 fixtures and `expected-results.json`:
+
+```bash
+npx github:paritypdf/paritypdf-check fixtures/ --verify-expected expected-results.json
+```
+
+Or use the GitHub Action `uses: paritypdf/paritypdf-check@v1` — see [`.github/workflows/verify-fixtures.yml`](./.github/workflows/verify-fixtures.yml) for the ready-to-use workflow.
+
 ## Test All 15 Files Zero-Upload in Your Browser
 
 You can drag the entire `fixtures/` folder into **[ParityPDF](https://paritypdf.com/)** (even offline in Airplane Mode on macOS, Windows, Linux, or Chromebook) to inspect all 13 deterministic checks, Screen Reader Reading-Order Preview, and safe skip behavior.
